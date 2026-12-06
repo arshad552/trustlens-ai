@@ -37,8 +37,16 @@ export function inspectUrlStructure(input) {
   const encoded = /%[0-9a-f]{2}/i.test(raw)
   let decoded = ''
   if (encoded) {
+    const displayUrl = new URL(url.href)
+    if (displayUrl.username) displayUrl.username = '[redacted]'
+    if (displayUrl.password) displayUrl.password = '[redacted]'
+    const displayQuery = new URLSearchParams()
+    for (const [key, value] of displayUrl.searchParams) {
+      displayQuery.append(key, sensitiveQueryKey.test(key) ? '[redacted in display]' : value)
+    }
+    displayUrl.search = displayQuery.toString()
     try {
-      decoded = decodeURIComponent(raw)
+      decoded = decodeURIComponent(displayUrl.href)
     } catch {
       decoded = 'Some percent-encoded characters could not be decoded.'
     }
@@ -49,10 +57,12 @@ export function inspectUrlStructure(input) {
     value: sensitiveQueryKey.test(key) ? '[redacted in display]' : value,
   }))
   const warnings = []
+  if (url.username || url.password) {
+    warnings.push(`Contains non-empty URL user information before the hostname. The actual destination is the parsed hostname: ${hostname}. This can be misleading, but does not by itself prove that the URL is malicious.`)
+  }
   if (!reservedDomain) {
     if (url.protocol === 'http:') warnings.push('Uses HTTP rather than HTTPS. This does not by itself prove a site is fraudulent.')
     if (hostname.split('.').some((label) => label.startsWith('xn--'))) warnings.push('Contains an internationalized (punycode) hostname label; inspect it carefully.')
-    if (url.username || url.password) warnings.push('Contains user-information before the hostname, which can make a URL misleading.')
     if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(hostname)) warnings.push('Uses a numeric IPv4 hostname rather than a familiar domain name.')
     if (hostname.length > 60) warnings.push('The hostname is unusually long and may be difficult to read accurately.')
     if (url.port) warnings.push(`Uses a non-default port (${url.port}). This is a structural observation, not a verdict.`)

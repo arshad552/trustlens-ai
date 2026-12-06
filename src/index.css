@@ -1,22 +1,23 @@
 :root {
   font-family: 'Segoe UI Variable', 'Segoe UI', sans-serif;
-  color: #e6edf2;
-  background: #07111a;
+  color: #edf2ff;
+  background: #050713;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --bg: #07111a;
-  --panel: #0c1923;
-  --panel-raised: #10212d;
-  --line: #1b303d;
-  --muted: #8095a3;
-  --subtle: #536978;
-  --text: #e6edf2;
-  --cyan: #62d7e9;
-  --cyan-bright: #7ce9f7;
+  --bg: #050713;
+  --panel: #0c1022;
+  --panel-raised: #141a32;
+  --line: #28314e;
+  --muted: #a4aec8;
+  --subtle: #727d9e;
+  --text: #edf2ff;
+  --cyan: #63eaff;
+  --cyan-bright: #a5f5ff;
+  --violet: #ad7aff;
   --green: #63d8b0;
   --amber: #ffbf66;
   --red: #ff7583;
@@ -26,15 +27,16 @@
 
 html[data-theme='light'] {
   color-scheme: light;
-  --bg: #f3f7f8;
+  --bg: #f4f6fd;
   --panel: #ffffff;
-  --panel-raised: #f8fbfc;
-  --line: #d7e3e7;
-  --muted: #526977;
-  --subtle: #718692;
-  --text: #152a36;
-  --cyan: #087f91;
-  --cyan-bright: #05798b;
+  --panel-raised: #f8f8ff;
+  --line: #d9deef;
+  --muted: #4d5871;
+  --subtle: #69738c;
+  --text: #192139;
+  --cyan: #087f9d;
+  --cyan-bright: #08748b;
+  --violet: #7044c2;
   --green: #087b5d;
   --amber: #a45b08;
   --red: #bd3344;
@@ -47,16 +49,18 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 68% 0%, rgba(12, 72, 89, .14), transparent 34rem),
-    radial-gradient(ellipse at 5% 38%, rgba(11, 34, 50, .26), transparent 32rem),
+    radial-gradient(ellipse at 71% 7%, rgba(31, 123, 194, .13), transparent 34rem),
+    radial-gradient(ellipse at 4% 29%, rgba(123, 48, 190, .12), transparent 28rem),
+    radial-gradient(ellipse at 50% 80%, rgba(22, 87, 148, .08), transparent 40rem),
     var(--bg);
 }
 
 html[data-theme='light'] body {
   color: #172f3b;
   background:
-    radial-gradient(ellipse at 68% 0%, rgba(32, 152, 169, .09), transparent 34rem),
-    #f3f7f8;
+    radial-gradient(ellipse at 68% 0%, rgba(32, 152, 169, .08), transparent 34rem),
+    radial-gradient(ellipse at 8% 30%, rgba(122, 82, 202, .05), transparent 28rem),
+    #f4f6fd;
 }
 
 button, textarea, select { font: inherit; }

@@ -650,3 +650,101 @@ html[data-theme='light'] .rescue-step { border-color: #d9e4e7; background: #f8fb
 html[data-theme='light'] .rescue-step summary { color: #294651; }
 html[data-theme='light'] .rescue-step ol { color: #526977; }
 html[data-theme='light'] .rescue-disclaimer { color: #5c747e; }
+
+@property --risk {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.investigation-app-shell.is-embedded .panel {
+  border-color: rgba(106, 137, 207, .24);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(14, 19, 41, .96), rgba(8, 12, 29, .96));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .035);
+  backdrop-filter: blur(14px);
+}
+.investigation-app-shell.is-embedded .panel-heading h2,
+.investigation-app-shell.is-embedded .section-title h2 { color: #edf2ff; }
+.investigation-app-shell.is-embedded .analyze-button {
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #a642ff, #566cff 56%, #11c9ed);
+  box-shadow: 0 6px 24px rgba(93, 84, 255, .22);
+}
+.investigation-app-shell.is-embedded .analyze-button:hover:not(:disabled) {
+  background: linear-gradient(100deg, #b45aff, #6679ff 56%, #37d9f7);
+  box-shadow: 0 8px 30px rgba(93, 84, 255, .3);
+}
+.investigation-app-shell.is-embedded .risk-gauge {
+  transition: --risk 950ms cubic-bezier(.2, .75, .25, 1), box-shadow .4s ease;
+  filter: drop-shadow(0 0 14px rgba(85, 200, 245, .12));
+}
+.investigation-app-shell.is-embedded .risk-summary.risk-yellow .risk-gauge,
+.investigation-app-shell.is-embedded .risk-summary.risk-orange .risk-gauge,
+.investigation-app-shell.is-embedded .risk-summary.risk-red .risk-gauge {
+  filter: drop-shadow(0 0 15px rgba(255, 120, 140, .15));
+}
+.investigation-app-shell.is-embedded .scanner-panel { position: relative; isolation: isolate; }
+.investigation-app-shell.is-embedded .scanner-panel.is-scanning {
+  border-color: rgba(99, 234, 255, .62);
+  box-shadow: 0 0 0 1px rgba(99, 234, 255, .12), 0 0 30px rgba(45, 173, 235, .13);
+}
+.investigation-app-shell.is-embedded .scanner-panel.is-scanning::after {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #63eaff, #ad7aff, transparent);
+  box-shadow: 0 0 18px rgba(99, 234, 255, .65);
+  content: '';
+  animation: scan-beam 1.7s ease-in-out infinite;
+}
+.investigation-app-shell.is-embedded .threat-dna-connectors path {
+  stroke-dasharray: 8 8;
+  animation: evidence-flow 12s linear infinite;
+}
+.investigation-app-shell.is-embedded .threat-dna-node {
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.investigation-app-shell.is-embedded .threat-dna-node:hover,
+.investigation-app-shell.is-embedded .threat-dna-node:focus-visible {
+  border-color: rgba(99, 234, 255, .58);
+  box-shadow: 0 0 19px rgba(99, 234, 255, .12);
+  transform: translateY(-2px);
+}
+.investigation-app-shell.is-embedded .radar-sweep {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: radar-turn 9s linear infinite;
+}
+.investigation-app-shell.is-embedded .radar-sweep line {
+  stroke: #63eaff;
+  stroke-width: 1.2;
+  stroke-opacity: .55;
+}
+html[data-theme='light'] .investigation-app-shell.is-embedded .panel {
+  border-color: rgba(92, 111, 164, .23);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .97), rgba(246, 248, 255, .97));
+  box-shadow: 0 12px 34px rgba(48, 57, 98, .08);
+}
+html[data-theme='light'] .investigation-app-shell.is-embedded .panel-heading h2,
+html[data-theme='light'] .investigation-app-shell.is-embedded .section-title h2 { color: #192139; }
+html[data-theme='light'] .investigation-app-shell.is-embedded .analyze-button { color: #fff; }
+html[data-theme='light'] .investigation-app-shell.is-embedded .scanner-panel.is-scanning { border-color: rgba(8, 127, 157, .55); }
+
+@keyframes scan-beam { 0% { transform: translateY(0); opacity: 0; } 12%, 82% { opacity: .9; } 100% { transform: translateY(390px); opacity: 0; } }
+@keyframes evidence-flow { to { stroke-dashoffset: -160; } }
+@keyframes radar-turn { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .investigation-app-shell.is-embedded .scanner-panel.is-scanning::after,
+  .investigation-app-shell.is-embedded .threat-dna-connectors path,
+  .investigation-app-shell.is-embedded .radar-sweep { animation: none !important; }
+  .investigation-app-shell.is-embedded .threat-dna-node:hover,
+  .investigation-app-shell.is-embedded .threat-dna-node:focus-visible { transform: none; }
+}

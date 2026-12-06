@@ -197,6 +197,9 @@ function RiskRadar({ indicators, selectedId, onSelect }) {
             </g>
           )
         })}
+        <g className="radar-sweep" aria-hidden="true">
+          <line x1={centerX} y1={centerY} x2={centerX} y2={centerY - maxRadius} />
+        </g>
         <polygon points={plot} className="radar-shape" />
         {radarAxes.map((axis, index) => {
           const value = axisValue(axis)
@@ -635,7 +638,8 @@ export function InvestigationCenter({
 
         <div className="workspace-grid">
           <section
-            className={`scanner-panel panel ${isDragging ? 'is-dragging' : ''}`}
+            className={`scanner-panel panel ${isDragging ? 'is-dragging' : ''} ${isAnalyzing ? 'is-scanning' : ''}`}
+            aria-busy={isAnalyzing}
             onDragOver={(event) => {
               event.preventDefault()
               if (event.dataTransfer.types.includes('Files')) setIsDragging(true)

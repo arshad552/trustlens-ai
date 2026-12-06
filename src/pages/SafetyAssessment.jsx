@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Check, RotateCcw, ShieldCheck } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { PageIntro } from './PageChrome.jsx'
 
 const questions = [
@@ -62,6 +63,7 @@ const questions = [
 export default function SafetyAssessment() {
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
+  const reducedMotion = useReducedMotion()
   const finished = Object.keys(answers).length === questions.length
   const score = useMemo(() => Math.round((questions.reduce((sum, question) => sum + (answers[question.id]?.points || 0), 0) / (questions.length * 2)) * 100), [answers])
   const recommendations = questions.filter((question) => answers[question.id]?.points < 2).map((question) => question.options.find((option) => option.points === 2).advice)
@@ -92,9 +94,9 @@ export default function SafetyAssessment() {
         </div>
         {finished && (
           <section className="assessment-result" aria-live="polite">
-            <div className="assessment-score"><strong>{score}</strong><span>EDUCATIONAL AWARENESS SCORE</span></div>
+            <div className="assessment-score"><motion.strong key={score} initial={reducedMotion ? false : { opacity: 0, y: 7, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reducedMotion ? 0 : 0.32, ease: 'easeOut' }}>{score}</motion.strong><span>EDUCATIONAL AWARENESS SCORE</span></div>
             <div><p className="eyebrow">YOUR NEXT PRACTICAL STEPS</p><h2>{recommendations.length ? 'Small habits make a useful difference.' : 'You report several helpful safety habits.'}</h2><p>This is a self-reported learning snapshot, not a security certification or an assessment of your devices.</p></div>
-            {recommendations.length ? <div className="recommendation-checklist"><div className="checklist-progress">{completedAdvice} / {recommendations.length} recommendations checked</div>{recommendations.map((recommendation, index) => <label key={recommendation} className={checked[index] ? 'recommendation-done' : ''}><input type="checkbox" checked={Boolean(checked[index])} onChange={(event) => setChecked((current) => ({ ...current, [index]: event.target.checked }))} /><span><Check size={14} /></span>{recommendation}</label>)}</div> : <p className="positive-note"><ShieldCheck size={17} />Keep reviewing account recovery options and verify high-impact requests independently.</p>}
+            {recommendations.length ? <div className="recommendation-checklist"><div className="checklist-progress">{completedAdvice} / {recommendations.length} recommendations checked</div>{recommendations.map((recommendation, index) => <label key={recommendation} className={checked[index] ? 'recommendation-done' : ''}><input type="checkbox" checked={Boolean(checked[index])} onChange={(event) => setChecked((current) => ({ ...current, [index]: event.target.checked }))} /><span><Check size={14} /></span><span className="recommendation-copy">{recommendation}</span></label>)}</div> : <p className="positive-note"><ShieldCheck size={17} />Keep reviewing account recovery options and verify high-impact requests independently.</p>}
             <button type="button" className="secondary-button" onClick={reset}><RotateCcw size={15} /> Retake assessment</button>
           </section>
         )}

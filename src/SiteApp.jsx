@@ -306,7 +306,7 @@ export default function SiteApp() {
         </div>
       </header>
       {mobileOpen && <button className="mobile-nav-backdrop" type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
-      <div className="route-context" aria-label="Current section"><span><Compass size={14} /> {routeTitles[pathname] || 'Page not found'}</span><span>{isLearnActive ? <BookOpenText size={14} /> : isToolsActive ? <ScanLine size={14} /> : isMoreActive ? <Settings2 size={14} /> : <LockKeyhole size={14} />} TRUSTLENS AI</span></div>
+      <div className={`route-context ${pathname === '/' ? 'route-context-home' : ''}`} aria-label="Current section"><span><Compass size={14} /> {routeTitles[pathname] || 'Page not found'}</span><span>{isLearnActive ? <BookOpenText size={14} /> : isToolsActive ? <ScanLine size={14} /> : isMoreActive ? <Settings2 size={14} /> : <LockKeyhole size={14} />} TRUSTLENS AI</span></div>
       {storageNotice && <p className="storage-global-notice" role="status">{storageNotice}</p>}
       <main id="main-content" className="route-main">
         <AnimatePresence mode="wait" initial={false}>
